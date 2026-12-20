@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p2000000000000000099",
+  "position": {
+    "x": 40,
+    "y": 1022,
+    "z": 9,
+    "height": 30,
+    "width": 1840,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Source: Open-Meteo ERA5 reanalysis (~25–28 km grid). Two-year comparison (2024 leap year vs. 2025) reflects short-term variability, not a long-term climate trend. YoY metrics are blank for 2024.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontStyle": "italic",
+                      "color": "#5D5A50"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

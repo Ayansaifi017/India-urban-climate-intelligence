@@ -1,0 +1,5 @@
+﻿city,hours_count,avg_temp_c,min_temp_c,max_temp_c,avg_humidity_pct,total_precip_mm,hot_hours_ge_40c
+Delhi,17544,24.98,4.7,46.5,68.49,1737.9,428
+Kolkata,17544,26.69,10.0,42.9,80.12,3849.9,16
+Bengaluru,17544,23.97,12.8,37.4,72.06,2247.3,0
+Mumbai,17544,27.32,16.9,37.4,75.07,4333.8,0

@@ -1,0 +1,80 @@
+{
+  "overall_status": "PASS",
+  "checks": [
+    {
+      "check": "Row count: Dim_City",
+      "status": "PASS",
+      "detail": "Observed=4, expected=4"
+    },
+    {
+      "check": "Row count: Dim_Date",
+      "status": "PASS",
+      "detail": "Observed=731, expected=731"
+    },
+    {
+      "check": "Row count: Fact_DailyWeather",
+      "status": "PASS",
+      "detail": "Observed=2,924, expected=2,924"
+    },
+    {
+      "check": "Row count: Fact_ExtremeEvents",
+      "status": "PASS",
+      "detail": "Observed=2,876, expected=2,876"
+    },
+    {
+      "check": "Row count: Fact_WindDistribution",
+      "status": "PASS",
+      "detail": "Observed=34, expected=34"
+    },
+    {
+      "check": "Unique PK: Dim_City[city]",
+      "status": "PASS",
+      "detail": "Unique=4, rows=4"
+    },
+    {
+      "check": "Unique PK: Dim_Date[Date]",
+      "status": "PASS",
+      "detail": "Unique=731, rows=731"
+    },
+    {
+      "check": "FK city coverage: Fact_DailyWeather -> Dim_City",
+      "status": "PASS",
+      "detail": "Orphans=0"
+    },
+    {
+      "check": "FK city coverage: Fact_ExtremeEvents -> Dim_City",
+      "status": "PASS",
+      "detail": "Orphans=0"
+    },
+    {
+      "check": "FK city coverage: Fact_WindDistribution -> Dim_City",
+      "status": "PASS",
+      "detail": "Orphans=0"
+    },
+    {
+      "check": "FK date coverage: Fact_DailyWeather -> Dim_Date",
+      "status": "PASS",
+      "detail": "Orphans=0"
+    },
+    {
+      "check": "FK date coverage: Fact_ExtremeEvents -> Dim_Date",
+      "status": "PASS",
+      "detail": "Orphans=0"
+    },
+    {
+      "check": "No ambiguous relationships (pure star schema)",
+      "status": "PASS",
+      "detail": "5 active 1:* single-direction relationships; 0 fact-to-fact links"
+    },
+    {
+      "check": "Reconcile daily rainfall SUM with SQLite",
+      "status": "PASS",
+      "detail": "Max city diff=0.000000 mm"
+    },
+    {
+      "check": "Reconcile daily mean temp with SQLite",
+      "status": "PASS",
+      "detail": "Max city diff=0.000029 \u00b0C"
+    }
+  ]
+}

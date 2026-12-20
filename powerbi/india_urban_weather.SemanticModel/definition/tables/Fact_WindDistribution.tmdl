@@ -1,0 +1,139 @@
+table Fact_WindDistribution
+	lineageTag: 82702705-5339-4549-9306-387bb260ded2
+
+	column city
+		dataType: string
+		isHidden
+		lineageTag: 718847ec-54ad-4a2d-82c5-7a6f9c373fb3
+		summarizeBy: none
+		sourceColumn: city
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column wind_direction_compass
+		dataType: string
+		isHidden
+		lineageTag: 04f21b7c-e3dd-426a-96df-618e87856d5a
+		summarizeBy: none
+		sourceColumn: wind_direction_compass
+		sortByColumn: compass_order
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column compass_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9ba1d443-b68c-4596-90c6-029ee24aec19
+		summarizeBy: sum
+		sourceColumn: compass_order
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column hours_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c49d26d-077d-47ee-be59-3edf3e2e8942
+		summarizeBy: sum
+		sourceColumn: hours_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_of_all_hours
+		dataType: double
+		lineageTag: fee128b1-5749-439a-b944-7886ad045821
+		summarizeBy: sum
+		sourceColumn: pct_of_all_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_of_non_calm_hours
+		dataType: double
+		lineageTag: ae0d37a7-1b75-4b03-8f5d-63b3cf59bc79
+		summarizeBy: sum
+		sourceColumn: pct_of_non_calm_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mean_wind_speed_kmh
+		dataType: double
+		lineageTag: 4aa2a6f9-008a-41f7-acce-bb1bb7bd2eea
+		summarizeBy: sum
+		sourceColumn: mean_wind_speed_kmh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_wind_speed_kmh
+		dataType: double
+		lineageTag: 6d62c54e-5f9e-48a3-bec4-1c9864805c41
+		summarizeBy: sum
+		sourceColumn: max_wind_speed_kmh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_WindDistribution = m
+		mode: import
+		source =
+				// ============================================================================
+				// Query: Fact_WindDistribution
+				// Source: data/processed/analytics/wind_direction_distribution.csv
+				// Grain: 1 row per (city, wind_direction_compass) — 34 rows (2024–2025 summary)
+				// Foreign Key: city -> Dim_City[city]
+				// Note: pct_of_non_calm_hours is intentionally NULL for 'Calm' rows.
+				// ============================================================================
+				let
+				    Source = Csv.Document(
+				        File.Contents("C:\projects\india-urban-intelligence\data\processed\analytics\wind_direction_distribution.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    SelectedColumns = Table.SelectColumns(
+				        PromotedHeaders,
+				        {
+				            "city",
+				            "wind_direction_compass",
+				            "compass_order",
+				            "hours_count",
+				            "pct_of_all_hours",
+				            "pct_of_non_calm_hours",
+				            "mean_wind_speed_kmh",
+				            "max_wind_speed_kmh"
+				        }
+				    ),
+				    ChangedTypes = Table.TransformColumnTypes(
+				        SelectedColumns,
+				        {
+				            {"city", type text},
+				            {"wind_direction_compass", type text},
+				            {"compass_order", Int64.Type},
+				            {"hours_count", Int64.Type},
+				            {"pct_of_all_hours", type number},
+				            {"pct_of_non_calm_hours", type number},
+				            {"mean_wind_speed_kmh", type number},
+				            {"max_wind_speed_kmh", type number}
+				        },
+				        "en-US"
+				    )
+				in
+				    ChangedTypes
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f1000000000000000001",
+  "position": {
+    "x": 40,
+    "y": 28,
+    "z": 11,
+    "height": 80,
+    "width": 1160,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "INDIA URBAN CLIMATE ATLAS · JANUARY 2024 – DECEMBER 2025",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9pt",
+                      "fontWeight": "bold",
+                      "color": "#5D5A50"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Four Cities, Two Years of Weather",
+                    "textStyle": {
+                      "fontFamily": "Georgia",
+                      "fontSize": "26pt",
+                      "fontWeight": "bold",
+                      "color": "#292923"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "overall_status": "PASS",
+  "checks": [
+    {
+      "check": "Exact 5 star-schema relationships",
+      "status": "PASS",
+      "detail": "Found 5 relationships"
+    },
+    {
+      "check": "Dim_Date[Date] -> Fact_DailyWeather[date] active",
+      "status": "PASS",
+      "detail": "Present, default 1:* Single Active"
+    },
+    {
+      "check": "Dim_Date[Date] -> Fact_ExtremeEvents[date] active",
+      "status": "PASS",
+      "detail": "Present, default 1:* Single Active"
+    },
+    {
+      "check": "No inactive relationships",
+      "status": "PASS",
+      "detail": "has_inactive=False"
+    },
+    {
+      "check": "No bidirectional cross-filters",
+      "status": "PASS",
+      "detail": "has_bothDirections=False"
+    },
+    {
+      "check": "No residual LocalDateTable relationships",
+      "status": "PASS",
+      "detail": "has_LocalDateTable=False"
+    },
+    {
+      "check": "Dim_Date marked as Date Table (dataCategory: Time)",
+      "status": "PASS",
+      "detail": "dataCategory: Time present"
+    },
+    {
+      "check": "Dim_Date[Date] marked as key (isKey)",
+      "status": "PASS",
+      "detail": "isKey present on Date"
+    },
+    {
+      "check": "All 16 measures exist in _Measures.tmdl",
+      "status": "PASS",
+      "detail": "Count=16"
+    },
+    {
+      "check": "All 16 measures have format strings",
+      "status": "PASS",
+      "detail": "Count=16"
+    },
+    {
+      "check": "All lineageTags unique",
+      "status": "PASS",
+      "detail": "Unique=17/17"
+    },
+    {
+      "check": "Zero broken Table[Column] references",
+      "status": "PASS",
+      "detail": "Verified 14 refs; broken=0"
+    },
+    {
+      "check": "Benchmark Bengaluru",
+      "status": "PASS",
+      "detail": "Temp=23.97\u00b0C (exp 23.97), Rain=2247.3 mm (exp 2247.3)"
+    },
+    {
+      "check": "Benchmark Delhi",
+      "status": "PASS",
+      "detail": "Temp=24.98\u00b0C (exp 24.98), Rain=1737.9 mm (exp 1737.9)"
+    },
+    {
+      "check": "Benchmark Kolkata",
+      "status": "PASS",
+      "detail": "Temp=26.69\u00b0C (exp 26.69), Rain=3849.9 mm (exp 3849.9)"
+    },
+    {
+      "check": "Benchmark Mumbai",
+      "status": "PASS",
+      "detail": "Temp=27.32\u00b0C (exp 27.32), Rain=4333.8 mm (exp 4333.8)"
+    },
+    {
+      "check": "YoY 2025 vs 2024 benchmarks valid",
+      "status": "PASS",
+      "detail": "Bengaluru: -1.23\u00b0C, -184.1 mm (-15.1%); Delhi: -0.39\u00b0C, -54.5 mm (-6.1%); Kolkata: -0.43\u00b0C, +98.9 mm (+5.3%); Mumbai: -0.30\u00b0C, +135.8 mm (+6.5%)"
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+table Fact_ExtremeEvents
+	lineageTag: e105bd96-11e6-493c-9be6-396958ef0466
+
+	column city
+		dataType: string
+		isHidden
+		lineageTag: accbdcd4-fcb5-42a7-b0e3-b25f3b555b38
+		summarizeBy: none
+		sourceColumn: city
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 90815904-5025-4ed9-b959-f0e462be6c36
+		summarizeBy: none
+		sourceColumn: date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column time
+		dataType: string
+		lineageTag: 4e4afb71-c068-489e-b650-3315bc90e43e
+		summarizeBy: none
+		sourceColumn: time
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_type
+		dataType: string
+		lineageTag: 8a61da57-1ccb-4741-a49e-bdb47c841e73
+		summarizeBy: none
+		sourceColumn: event_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column trigger_rule
+		dataType: string
+		lineageTag: adea13d3-59b5-49ad-92b1-322c19bb4187
+		summarizeBy: none
+		sourceColumn: trigger_rule
+
+		annotation SummarizationSetBy = Automatic
+
+	column observed_value
+		dataType: double
+		lineageTag: 941b3db3-ea73-4cb9-b8fa-4401549a4c0f
+		summarizeBy: sum
+		sourceColumn: observed_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit
+		dataType: string
+		lineageTag: 20feb16f-6370-4b6c-87d8-569c068faeb5
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_threshold
+		dataType: double
+		lineageTag: 9607f9a2-2d09-4c75-9dbb-07953098f953
+		summarizeBy: sum
+		sourceColumn: city_threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column temperature_2m
+		dataType: double
+		lineageTag: 52a91771-d327-4eee-a666-31249622e13a
+		summarizeBy: sum
+		sourceColumn: temperature_2m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column relative_humidity_2m
+		dataType: int64
+		formatString: 0
+		lineageTag: 00072beb-5b82-447a-b3f2-6671782abe23
+		summarizeBy: sum
+		sourceColumn: relative_humidity_2m
+
+		annotation SummarizationSetBy = Automatic
+
+	column precipitation
+		dataType: double
+		lineageTag: c920d9b8-a161-48c5-86b0-97e9eb855293
+		summarizeBy: sum
+		sourceColumn: precipitation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column wind_speed_10m
+		dataType: double
+		lineageTag: bc6de56d-4fb5-4308-8178-44db27a4aff8
+		summarizeBy: sum
+		sourceColumn: wind_speed_10m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column wind_direction_compass
+		dataType: string
+		lineageTag: 92b3d1d4-37e1-42a1-afec-ba82ffff3102
+		summarizeBy: none
+		sourceColumn: wind_direction_compass
+
+		annotation SummarizationSetBy = Automatic
+
+	column cloud_cover
+		dataType: int64
+		formatString: 0
+		lineageTag: 41315591-ab28-408f-9d3c-2fba4e97dbe0
+		summarizeBy: sum
+		sourceColumn: cloud_cover
+
+		annotation SummarizationSetBy = Automatic
+
+	column temp_anomaly_c
+		dataType: double
+		lineageTag: a12a723e-4a9e-403d-9e19-d07e0e2b981e
+		summarizeBy: sum
+		sourceColumn: temp_anomaly_c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_ExtremeEvents = m
+		mode: import
+		source =
+				// ============================================================================
+				// Query: Fact_ExtremeEvents
+				// Source: data/processed/analytics/extreme_weather_event_candidates.csv
+				// Grain: 1 row per (city, time, event_type) — 2,876 rows (hourly extreme events!)
+				// Foreign Keys: city -> Dim_City[city], date -> Dim_Date[Date]
+				// Note: Multiple events can occur on the same city-date.
+				// ============================================================================
+				let
+				    Source = Csv.Document(
+				        File.Contents("C:\projects\india-urban-intelligence\data\processed\analytics\extreme_weather_event_candidates.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    SelectedColumns = Table.SelectColumns(
+				        PromotedHeaders,
+				        {
+				            "city",
+				            "date",
+				            "time",
+				            "event_type",
+				            "trigger_rule",
+				            "observed_value",
+				            "unit",
+				            "city_threshold",
+				            "temperature_2m",
+				            "relative_humidity_2m",
+				            "precipitation",
+				            "wind_speed_10m",
+				            "wind_direction_compass",
+				            "cloud_cover",
+				            "temp_anomaly_c"
+				        }
+				    ),
+				    ChangedTypes = Table.TransformColumnTypes(
+				        SelectedColumns,
+				        {
+				            {"city", type text},
+				            {"date", type date},
+				            {"time", type text},
+				            {"event_type", type text},
+				            {"trigger_rule", type text},
+				            {"observed_value", type number},
+				            {"unit", type text},
+				            {"city_threshold", type number},
+				            {"temperature_2m", type number},
+				            {"relative_humidity_2m", Int64.Type},
+				            {"precipitation", type number},
+				            {"wind_speed_10m", type number},
+				            {"wind_direction_compass", type text},
+				            {"cloud_cover", Int64.Type},
+				            {"temp_anomaly_c", type number}
+				        },
+				        "en-US"
+				    )
+				in
+				    ChangedTypes
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

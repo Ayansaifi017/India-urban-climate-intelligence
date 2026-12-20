@@ -1,0 +1,132 @@
+{
+  "generated_at_utc": "2026-12-19T16:16:27+00:00",
+  "source_dataset": "data/processed/india_urban_weather.csv",
+  "overall_status": "PASS",
+  "datasets": {
+    "weather_hourly_enriched.csv": {
+      "rows": 70176,
+      "columns": 28
+    },
+    "weather_daily_city_summary.csv": {
+      "rows": 2924,
+      "columns": 25
+    },
+    "weather_monthly_city_summary.csv": {
+      "rows": 96,
+      "columns": 24
+    },
+    "weather_seasonal_city_summary.csv": {
+      "rows": 16,
+      "columns": 21
+    },
+    "weather_city_comparison_summary.csv": {
+      "rows": 4,
+      "columns": 29
+    },
+    "extreme_weather_event_candidates.csv": {
+      "rows": 2876,
+      "columns": 19
+    },
+    "wind_direction_distribution.csv": {
+      "rows": 34,
+      "columns": 10
+    }
+  },
+  "validation_checks": [
+    {
+      "check": "City coverage across all outputs",
+      "status": "PASS",
+      "detail": "All 4 target cities present in every table"
+    },
+    {
+      "check": "Hourly enriched row count",
+      "status": "PASS",
+      "detail": "Observed 70,176 vs expected 70,176"
+    },
+    {
+      "check": "Daily summary row count",
+      "status": "PASS",
+      "detail": "Observed 2,924 vs expected 2,924"
+    },
+    {
+      "check": "Monthly summary row count",
+      "status": "PASS",
+      "detail": "Observed 96 vs expected 96"
+    },
+    {
+      "check": "Seasonal summary row count",
+      "status": "PASS",
+      "detail": "Observed 16 vs expected 16"
+    },
+    {
+      "check": "City comparison row count",
+      "status": "PASS",
+      "detail": "Observed 4 vs expected 4"
+    },
+    {
+      "check": "Expected date range covered",
+      "status": "PASS",
+      "detail": "Observed 2024-01-01 to 2025-12-31"
+    },
+    {
+      "check": "Source hourly row count preserved",
+      "status": "PASS",
+      "detail": "Enriched=70,176, Source=70,176"
+    },
+    {
+      "check": "No duplicate aggregation keys",
+      "status": "PASS",
+      "detail": "Zero duplicates in all 7 datasets"
+    },
+    {
+      "check": "No unexpected missing values",
+      "status": "PASS",
+      "detail": "Zero unexpected nulls (pct_of_non_calm_hours is NaN only for Calm)"
+    },
+    {
+      "check": "Seasonal classification matches IMD mapping",
+      "status": "PASS",
+      "detail": "Mismatched rows: 0"
+    },
+    {
+      "check": "Daily precipitation SUM reconciles with hourly source",
+      "status": "PASS",
+      "detail": "Max city absolute difference: 0.00000000 mm"
+    },
+    {
+      "check": "Monthly precipitation SUM reconciles with hourly source",
+      "status": "PASS",
+      "detail": "Max city absolute difference: 0.00000000 mm"
+    },
+    {
+      "check": "Seasonal precipitation SUM reconciles with hourly source",
+      "status": "PASS",
+      "detail": "Max city absolute difference: 0.00000000 mm"
+    },
+    {
+      "check": "City comparison precipitation SUM reconciles with hourly source",
+      "status": "PASS",
+      "detail": "Max city absolute difference: 0.00000000 mm"
+    },
+    {
+      "check": "Calm winds labeled 'Calm' (direction ignored)",
+      "status": "PASS",
+      "detail": "Calm hours=2, mismatches=0"
+    },
+    {
+      "check": "Non-calm wind directions valid compass sectors (360° -> N)",
+      "status": "PASS",
+      "detail": "Invalid sectors=0, 360° not N=0"
+    },
+    {
+      "check": "Wind non-calm distribution sums to 100% per city",
+      "status": "PASS",
+      "detail": "Max city deviation from 100%: 0.00000000%"
+    },
+    {
+      "check": "Temperature anomaly equals T - city_month_baseline",
+      "status": "PASS",
+      "detail": "Max formula error=0.00e+00°C, max group-mean error=3.23e-15°C"
+    }
+  ]
+}

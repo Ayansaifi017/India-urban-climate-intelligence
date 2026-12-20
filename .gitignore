@@ -1,0 +1,61 @@
+# ============================================================================
+# India Urban Climate & Air Quality Intelligence — .gitignore
+# ============================================================================
+
+# Python virtual environment & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+
+# IDE & editor temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS-generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Logs & temporary exports
+*.log
+*.tmp
+*.bak
+*.autosave
+*.partial
+*.lock
+
+# Power BI local caches & session state (keep PBIP, .Report/, .SemanticModel/, TMDL, .pq!)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/editorSettings.json
+
+# Power BI local backups & duplicate PBIX snapshots (retained locally, excluded from Git)
+powerbi/_backup_*/
+powerbi/*_backup_*.pbix
+
+# SQLite database (regenerated cleanly via sql/setup_database.py)
+data/india_urban_intelligence.db
+
+# Obsolete backups, smoke-test artifacts, and superseded drafts (retained locally)
+docs/README_backup_before_final.md
+data/raw/delhi_test.csv
+data/raw/delhi_test.json
+powerbi/india_urban_weather.pbix
+powerbi/dax/_Measures.tmdl
+
+# Microsoft Office temporary lock files
+~$*.xlsx
+~$*.docx

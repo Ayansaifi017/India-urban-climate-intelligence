@@ -1,0 +1,47 @@
+﻿category,check,classification,rule,flagged_records,pct_of_dataset,status,notes
+Raw Integrity,Raw city files present,invalid,Both JSON and CSV exist in data/raw/ for every city,0,0.0,PASS,All 4 raw JSON/CSV pairs found
+Raw Integrity,Raw JSON timezone and unit consistency,invalid,"timezone == Asia/Kolkata, utc_offset_seconds == 19800, matching units",0,0.0,PASS,All cities share Asia/Kolkata & identical units
+Raw Integrity,Master CSV matches concatenated raw CSVs,invalid,Processed india_urban_weather.csv equals union of raw city CSVs,0,0.0,PASS,Exact match (no silent edits or deletions)
+Schema,Missing required columns,invalid,All 9 expected columns must be present,0,0.0,PASS,All expected columns present
+Schema,Unexpected extra columns,suspicious,No undocumented columns beyond expected schema,0,0.0,PASS,No unexpected columns
+Schema,Total row count matches expected calendar,invalid,"Rows == 70,176 (17,544 hrs/city x 4 cities)",0,0.0,PASS,"Observed 70,176 rows (2024 is a leap year: 366 days + 365 days = 731 days)"
+Data Types,City column is string/text dtype,invalid,city column must be text dtype,0,0.0,PASS,Observed dtype: str
+Data Types,Numeric columns valid numeric dtype,invalid,All 7 weather variables must be numeric without coercion errors,0,0.0,PASS,All 7 weather variables are numeric (float64/int64)
+Timestamps,Invalid or unparseable timestamps,invalid,time matches ISO 8601 format YYYY-MM-DDTHH:MM,0,0.0,PASS,All timestamps parsed cleanly
+Completeness,Missing values (all columns),invalid,No NaN/null values in any required column,0,0.0,PASS,Zero missing values across all 9 columns
+Coverage,Unexpected city names,invalid,"city in ['Delhi', 'Mumbai', 'Bengaluru', 'Kolkata']",0,0.0,PASS,Only the 4 target cities present
+Coverage,Missing expected cities,invalid,All 4 target cities must be present,0,0.0,PASS,"Delhi, Mumbai, Bengaluru, Kolkata all present"
+Coverage,Timestamps outside expected date range,invalid,2024-01-01 00:00 <= time <= 2025-12-31 23:00,0,0.0,PASS,Observed range: 2024-01-01 00:00:00 to 2025-12-31 23:00:00
+Uniqueness,Duplicate city-hour records,invalid,"Unique (city, time) primary key",0,0.0,PASS,Rows involved in duplicate keys: 0
+Uniqueness,Exact duplicate full rows,invalid,No identical rows across all columns,0,0.0,PASS,Rows involved in exact duplicates: 0
+Continuity,Irregular hourly intervals,invalid,Consecutive timestamps within each city differ by exactly 1 hour,0,0.0,PASS,Every city has an unbroken 1-hour cadence
+Continuity,Missing hourly timestamps vs full calendar,invalid,"Every city contains all 17,544 expected hours",0,0.0,PASS,Zero missing hours across all cities
+Physical Range,Temperature below -20°C,invalid,temperature_2m < -20,0,0.0,PASS,Lower plausible bound for Indian urban surface temperature
+Physical Range,Temperature above 60°C,invalid,temperature_2m > 60,0,0.0,PASS,Upper plausible bound for surface air temperature
+Physical Range,Relative humidity below 0%,invalid,relative_humidity_2m < 0,0,0.0,PASS,Humidity cannot be negative
+Physical Range,Relative humidity above 100%,invalid,relative_humidity_2m > 100,0,0.0,PASS,Humidity cannot exceed 100%
+Physical Range,Dew point below -50°C or above 60°C,invalid,dew_point_2m < -50 OR dew_point_2m > 60,0,0.0,PASS,Plausible atmospheric dew point range
+Physical Range,Negative precipitation,invalid,precipitation < 0,0,0.0,PASS,Precipitation cannot be negative
+Physical Range,Negative wind speed,invalid,wind_speed_10m < 0,0,0.0,PASS,Wind speed cannot be negative
+Physical Range,Invalid wind direction,invalid,wind_direction_10m < 0 OR wind_direction_10m > 360,0,0.0,PASS,Corrected rule: 360° is valid (equivalent to 0° / North)
+Physical Range,Cloud cover outside 0-100%,invalid,cloud_cover < 0 OR cloud_cover > 100,0,0.0,PASS,"Cloud cover is a percentage in [0, 100]"
+Physical Consistency,Dew point above temperature,invalid,dew_point_2m > temperature_2m,0,0.0,PASS,Dew point cannot physically exceed air temperature
+Boundary Info,Wind direction exactly 360° (North),info,wind_direction_10m == 360,404,0.5757,INFO,Valid observation: ERA5/Open-Meteo encodes due North as 360° (previously mis-flagged)
+Boundary Info,Wind direction exactly 0° (North),info,wind_direction_10m == 0,0,0.0,INFO,"Observed wind direction min=1°, max=360°"
+Suspicious Consistency,RH = 100% while dew point < temperature,suspicious,relative_humidity_2m == 100 AND dew_point_2m < temperature_2m,30,0.0427,REVIEW,Max (T - Td) gap = 0.10°C (typical 0.1°C rounding drift)
+Suspicious Consistency,RH vs Magnus-derived RH differs by > 2%,suspicious,"|relative_humidity_2m - RH_magnus(T, Td)| > 2.0",0,0.0,PASS,Max observed discrepancy across dataset: 0.81 percentage points
+Suspicious Consistency,Precipitation > 0 mm with 0% cloud cover,suspicious,precipitation > 0 AND cloud_cover == 0,1,0.0014,REVIEW,Possible timing mismatch: ERA5 precipitation is hourly accumulation vs instantaneous cloud cover
+Suspicious Consistency,Precipitation >= 1.0 mm with < 20% cloud cover,suspicious,precipitation >= 1.0 AND cloud_cover < 20.0,15,0.0214,REVIEW,Review convective/clearing-hour timing in ERA5 grid cell; retained in dataset
+Boundary Info,Calm wind hours (wind speed = 0 km/h),info,wind_speed_10m == 0,2,0.0028,INFO,Valid calm condition; wind direction is nominal/arbitrary when speed is 0
+Suspicious Consistency,Flatline temperature_2m (>= 12 consecutive identical hrs),suspicious,consecutive identical temperature_2m within city >= 12,0,0.0,PASS,Max observed constant streak: 7 consecutive hours
+Suspicious Consistency,Flatline relative_humidity_2m (>= 12 consecutive identical hrs),suspicious,consecutive identical relative_humidity_2m within city >= 12,0,0.0,PASS,Max observed constant streak: 10 consecutive hours
+Suspicious Consistency,Flatline dew_point_2m (>= 12 consecutive identical hrs),suspicious,consecutive identical dew_point_2m within city >= 12,0,0.0,PASS,Max observed constant streak: 7 consecutive hours
+Suspicious Consistency,Flatline wind_speed_10m (>= 12 consecutive identical hrs),suspicious,consecutive identical wind_speed_10m within city >= 12,0,0.0,PASS,Max observed constant streak: 5 consecutive hours
+Statistical Outliers,Per-city IQR outliers: temperature,unusual,"Outside [Q1 - 1.5*IQR, Q3 + 1.5*IQR] within city for temperature_2m",1434,2.0434,REVIEW,"Valid extremes retained. City bounds: Bengaluru: [14.45, 33.25]; Delhi: [0.4, 49.2]; Kolkata: [13.85, 39.85]; Mumbai: [21.2, 34.0]"
+Statistical Outliers,Per-city IQR outliers: relative humidity,unusual,"Outside [Q1 - 1.5*IQR, Q3 + 1.5*IQR] within city for relative_humidity_2m",757,1.0787,REVIEW,"Valid extremes retained. City bounds: Bengaluru: [20.5, 128.5]; Delhi: [-0.5, 139.5]; Kolkata: [46.0, 118.0]; Mumbai: [33.0, 121.0]"
+Statistical Outliers,Per-city IQR outliers: dew point,unusual,"Outside [Q1 - 1.5*IQR, Q3 + 1.5*IQR] within city for dew_point_2m",476,0.6783,REVIEW,"Valid extremes retained. City bounds: Bengaluru: [9.7, 26.5]; Delhi: [-9.8, 46.2]; Kolkata: [5.05, 39.85]; Mumbai: [10.2, 34.2]"
+Statistical Outliers,Per-city IQR outliers: wind speed,unusual,"Outside [Q1 - 1.5*IQR, Q3 + 1.5*IQR] within city for wind_speed_10m",1836,2.6163,REVIEW,"Valid extremes retained. City bounds: Bengaluru: [-3.05, 24.55]; Delhi: [-1.5, 18.5]; Kolkata: [-1.2, 18.0]; Mumbai: [-4.7, 26.5]"
+Statistical Outliers,Heavy hourly precipitation (>= 10 mm/hr),unusual,precipitation >= 10.0,26,0.037,REVIEW,"Rainy hours (>0 mm): 17,068; 99th pct of rainy hours: 5.8 mm; max: 14.8 mm"
+Statistical Outliers,Rapid temperature change (|Δ/hr| >= 8.0°C),unusual,abs(temperature_2m(t) - temperature_2m(t-1)) >= 8.0 within city,1,0.0014,REVIEW,Max observed 1-hour step: 9.90°C (retained)
+Statistical Outliers,Rapid humidity change (|Δ/hr| >= 30.0%),unusual,abs(relative_humidity_2m(t) - relative_humidity_2m(t-1)) >= 30.0 within city,2,0.0028,REVIEW,Max observed 1-hour step: 33.00% (retained)
+Statistical Outliers,Rapid wind speed change (|Δ/hr| >= 20.0 km/h),unusual,abs(wind_speed_10m(t) - wind_speed_10m(t-1)) >= 20.0 within city,1,0.0014,REVIEW,Max observed 1-hour step: 23.60 km/h (retained)

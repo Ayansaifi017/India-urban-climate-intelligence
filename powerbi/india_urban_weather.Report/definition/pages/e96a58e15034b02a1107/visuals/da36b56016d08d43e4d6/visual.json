@@ -1,0 +1,224 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "da36b56016d08d43e4d6",
+  "position": {
+    "x": 40,
+    "y": 718,
+    "z": 10,
+    "height": 290,
+    "width": 1840,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_City"
+                    }
+                  },
+                  "Property": "city"
+                }
+              },
+              "queryRef": "Dim_City.city",
+              "nativeQueryRef": "city"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Temperature (°C)"
+                }
+              },
+              "queryRef": "_Measures.Avg Temperature (°C)",
+              "nativeQueryRef": "Avg Temperature (°C)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Precipitation (mm)"
+                }
+              },
+              "queryRef": "_Measures.Total Precipitation (mm)",
+              "nativeQueryRef": "Total Precipitation (mm)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Humidity (%)"
+                }
+              },
+              "queryRef": "_Measures.Avg Humidity (%)",
+              "nativeQueryRef": "Avg Humidity (%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Rainy Days"
+                }
+              },
+              "queryRef": "_Measures.Rainy Days",
+              "nativeQueryRef": "Rainy Days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "City Rank - Avg Temperature"
+                }
+              },
+              "queryRef": "_Measures.City Rank - Avg Temperature",
+              "nativeQueryRef": "City Rank - Avg Temperature"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "City Rank - Total Rainfall"
+                }
+              },
+              "queryRef": "_Measures.City Rank - Total Rainfall",
+              "nativeQueryRef": "City Rank - Total Rainfall"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b43dd4ebde0ad295932c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_City"
+              }
+            },
+            "Property": "city"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3e7fa7d3409527d000ab",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Avg Temperature (°C)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3c75d54f190884c08476",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Precipitation (mm)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "568e5c14780b1664b186",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Avg Humidity (%)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fea94d5f6715fe1f60db",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Rainy Days"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7bb80f0a9bf01881eb1b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "City Rank - Avg Temperature"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fda1d558ced2e536e4a8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "City Rank - Total Rainfall"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

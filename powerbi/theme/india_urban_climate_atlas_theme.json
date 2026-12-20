@@ -1,0 +1,103 @@
+{
+  "name": "Editorial Climate Atlas",
+  "dataColors": [
+    "#A64B2A",
+    "#2C5F6E",
+    "#5E7A61",
+    "#8C723C",
+    "#B65F45",
+    "#477C78",
+    "#9A8752",
+    "#776477"
+  ],
+  "background": "#F1EDE3",
+  "foreground": "#292923",
+  "tableAccent": "#477C78",
+  "good": "#477C78",
+  "neutral": "#9A8752",
+  "bad": "#B65F45",
+  "maximum": "#B65F45",
+  "center": "#F1EDE3",
+  "minimum": "#477C78",
+  "null": "#D8D1C2",
+  "textClasses": {
+    "title": {
+      "fontFace": "Georgia",
+      "fontSize": 13,
+      "color": "#292923"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#5D5A50"
+    },
+    "callout": {
+      "fontFace": "Georgia",
+      "fontSize": 30,
+      "color": "#292923"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#292923"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#F1EDE3" } },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": { "solid": { "color": "#292923" } },
+            "fontFamily": "Georgia",
+            "fontSize": 13,
+            "bold": true
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#F8F5EE" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#D8D1C2" } },
+            "radius": 0
+          }
+        ]
+      }
+    }
+  }
+}

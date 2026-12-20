@@ -1,0 +1,11 @@
+﻿city,time,season,temperature_2m,relative_humidity_2m,wind_speed_10m
+Delhi,2024-05-28T14:00,Pre-monsoon,46.5,12,16.1
+Delhi,2024-05-29T14:00,Pre-monsoon,46.3,17,11.0
+Delhi,2024-05-31T13:00,Pre-monsoon,46.2,13,19.2
+Delhi,2024-05-31T14:00,Pre-monsoon,46.2,13,18.1
+Delhi,2024-05-28T13:00,Pre-monsoon,46.1,13,16.0
+Delhi,2024-05-28T15:00,Pre-monsoon,46.1,12,17.3
+Delhi,2024-05-30T14:00,Pre-monsoon,46.0,13,15.3
+Delhi,2024-05-28T17:00,Pre-monsoon,45.9,10,12.9
+Delhi,2024-05-29T13:00,Pre-monsoon,45.9,18,10.1
+Delhi,2024-05-30T15:00,Pre-monsoon,45.9,15,16.7

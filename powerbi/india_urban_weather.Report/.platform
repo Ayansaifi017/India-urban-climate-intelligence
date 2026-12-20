@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "india_urban_weather"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b8bbf76d-f460-48fe-94e5-225e41206e96"
+  }
+}

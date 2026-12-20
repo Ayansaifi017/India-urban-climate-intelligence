@@ -1,0 +1,247 @@
+table Fact_DailyWeather
+	lineageTag: 550099a5-b8e2-41e3-b55d-7b6e356384a0
+
+	column city
+		dataType: string
+		isHidden
+		lineageTag: e86274a8-0d46-4d39-8198-5891c555b716
+		summarizeBy: none
+		sourceColumn: city
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: b2974c52-6444-4bac-a2a9-2cbf267be8fc
+		summarizeBy: none
+		sourceColumn: date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column hours_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 79af0b0b-d8f9-4c3e-a83b-c53c36aa5934
+		summarizeBy: sum
+		sourceColumn: hours_count
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column temp_mean_c
+		dataType: double
+		lineageTag: 0a03442b-a188-4876-a537-43ccc1fb85bb
+		summarizeBy: sum
+		sourceColumn: temp_mean_c
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column temp_min_c
+		dataType: double
+		lineageTag: e41fdad4-d493-48df-aa00-07b5251cf14f
+		summarizeBy: sum
+		sourceColumn: temp_min_c
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column temp_max_c
+		dataType: double
+		lineageTag: fa2d8f9c-aa4e-4e8e-a4cc-4a38e8d72876
+		summarizeBy: sum
+		sourceColumn: temp_max_c
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column temp_range_c
+		dataType: double
+		lineageTag: 93c87546-ed9f-4c4d-b3c1-4f8da5eee356
+		summarizeBy: sum
+		sourceColumn: temp_range_c
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column humidity_mean_pct
+		dataType: double
+		lineageTag: 871b627a-41c5-4539-ae09-9d1699d6beef
+		summarizeBy: sum
+		sourceColumn: humidity_mean_pct
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dew_point_mean_c
+		dataType: double
+		lineageTag: d4e025a2-4c81-47f1-9b7e-8f4a0eb6fe31
+		summarizeBy: sum
+		sourceColumn: dew_point_mean_c
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_precipitation_mm
+		dataType: double
+		lineageTag: b56e7c65-a708-4ea6-822c-659517d46cd8
+		summarizeBy: sum
+		sourceColumn: total_precipitation_mm
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rainy_hours
+		dataType: int64
+		formatString: 0
+		lineageTag: 990356b8-32f4-45d7-8d8a-d2600ea9eae9
+		summarizeBy: sum
+		sourceColumn: rainy_hours
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column wind_speed_mean_kmh
+		dataType: double
+		lineageTag: e581379b-a778-4e0c-9e4f-f94ff06eac53
+		summarizeBy: sum
+		sourceColumn: wind_speed_mean_kmh
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column wind_speed_max_kmh
+		dataType: double
+		lineageTag: 205c7e50-0885-4e84-be27-da45421f1500
+		summarizeBy: sum
+		sourceColumn: wind_speed_max_kmh
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cloud_cover_mean_pct
+		dataType: double
+		lineageTag: 4a78eec7-f7f2-4d12-813c-baf99e6a79a8
+		summarizeBy: sum
+		sourceColumn: cloud_cover_mean_pct
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column temp_anomaly_mean_c
+		dataType: double
+		lineageTag: b7c0bd60-2ef6-4694-8475-78b6e31a3edc
+		summarizeBy: sum
+		sourceColumn: temp_anomaly_mean_c
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_DailyWeather = m
+		mode: import
+		source =
+				// ============================================================================
+				// Query: Fact_DailyWeather
+				// Source: data/processed/analytics/weather_daily_city_summary.csv
+				// Grain: 1 row per (city, date) — 2,924 rows (daily measurements aggregated from hourly ERA5)
+				// Foreign Keys: city -> Dim_City[city], date -> Dim_Date[Date]
+				// ============================================================================
+				let
+				    Source = Csv.Document(
+				        File.Contents("C:\projects\india-urban-intelligence\data\processed\analytics\weather_daily_city_summary.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    SelectedColumns = Table.SelectColumns(
+				        PromotedHeaders,
+				        {
+				            "city",
+				            "date",
+				            "hours_count",
+				            "temp_mean_c",
+				            "temp_min_c",
+				            "temp_max_c",
+				            "temp_range_c",
+				            "humidity_mean_pct",
+				            "dew_point_mean_c",
+				            "total_precipitation_mm",
+				            "rainy_hours",
+				            "wind_speed_mean_kmh",
+				            "wind_speed_max_kmh",
+				            "cloud_cover_mean_pct",
+				            "temp_anomaly_mean_c"
+				        }
+				    ),
+				    ChangedTypes = Table.TransformColumnTypes(
+				        SelectedColumns,
+				        {
+				            {"city", type text},
+				            {"date", type date},
+				            {"hours_count", Int64.Type},
+				            {"temp_mean_c", type number},
+				            {"temp_min_c", type number},
+				            {"temp_max_c", type number},
+				            {"temp_range_c", type number},
+				            {"humidity_mean_pct", type number},
+				            {"dew_point_mean_c", type number},
+				            {"total_precipitation_mm", type number},
+				            {"rainy_hours", Int64.Type},
+				            {"wind_speed_mean_kmh", type number},
+				            {"wind_speed_max_kmh", type number},
+				            {"cloud_cover_mean_pct", type number},
+				            {"temp_anomaly_mean_c", type number}
+				        },
+				        "en-US"
+				    )
+				in
+				    ChangedTypes
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

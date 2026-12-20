@@ -1,0 +1,27 @@
+﻿city,elevation_m,event_type,event_count
+Bengaluru,910.0,Local Heat Extreme (City P99),181
+Bengaluru,910.0,High Wind Extreme (City P99),180
+Bengaluru,910.0,Local Cold Extreme (City P01),178
+Bengaluru,910.0,Local Rain Extreme (City Rainy-Hr P99),44
+Bengaluru,910.0,Heavy Hourly Rain (Absolute),6
+Delhi,214.0,Extreme Heat (Absolute),428
+Delhi,214.0,High Wind Extreme (City P99),184
+Delhi,214.0,Local Cold Extreme (City P01),183
+Delhi,214.0,Local Heat Extreme (City P99),180
+Delhi,214.0,Local Rain Extreme (City Rainy-Hr P99),24
+Delhi,214.0,Heavy Hourly Rain (Absolute),12
+Delhi,214.0,Rapid Humidity Shift,1
+Delhi,214.0,Rapid Temperature Shift,1
+Delhi,214.0,Rapid Wind Speed Shift,1
+Kolkata,12.0,Local Cold Extreme (City P01),182
+Kolkata,12.0,High Wind Extreme (City P99),176
+Kolkata,12.0,Local Heat Extreme (City P99),176
+Kolkata,12.0,Local Rain Extreme (City Rainy-Hr P99),48
+Kolkata,12.0,Heavy Hourly Rain (Absolute),33
+Kolkata,12.0,Extreme Heat (Absolute),16
+Kolkata,12.0,Rapid Humidity Shift,1
+Mumbai,6.0,Local Heat Extreme (City P99),196
+Mumbai,6.0,High Wind Extreme (City P99),184
+Mumbai,6.0,Local Cold Extreme (City P01),176
+Mumbai,6.0,Local Rain Extreme (City Rainy-Hr P99),62
+Mumbai,6.0,Heavy Hourly Rain (Absolute),23

@@ -1,0 +1,16 @@
+﻿check,status,detail
+Row count: Dim_City,PASS,"Observed=4, expected=4"
+Row count: Dim_Date,PASS,"Observed=731, expected=731"
+Row count: Fact_DailyWeather,PASS,"Observed=2,924, expected=2,924"
+Row count: Fact_ExtremeEvents,PASS,"Observed=2,876, expected=2,876"
+Row count: Fact_WindDistribution,PASS,"Observed=34, expected=34"
+Unique PK: Dim_City[city],PASS,"Unique=4, rows=4"
+Unique PK: Dim_Date[Date],PASS,"Unique=731, rows=731"
+FK city coverage: Fact_DailyWeather -> Dim_City,PASS,Orphans=0
+FK city coverage: Fact_ExtremeEvents -> Dim_City,PASS,Orphans=0
+FK city coverage: Fact_WindDistribution -> Dim_City,PASS,Orphans=0
+FK date coverage: Fact_DailyWeather -> Dim_Date,PASS,Orphans=0
+FK date coverage: Fact_ExtremeEvents -> Dim_Date,PASS,Orphans=0
+No ambiguous relationships (pure star schema),PASS,5 active 1:* single-direction relationships; 0 fact-to-fact links
+Reconcile daily rainfall SUM with SQLite,PASS,Max city diff=0.000000 mm
+Reconcile daily mean temp with SQLite,PASS,Max city diff=0.000029 °C

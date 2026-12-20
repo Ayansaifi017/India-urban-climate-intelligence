@@ -1,0 +1,18 @@
+﻿check,status,detail
+Exact 5 star-schema relationships,PASS,Found 5 relationships
+Dim_Date[Date] -> Fact_DailyWeather[date] active,PASS,"Present, default 1:* Single Active"
+Dim_Date[Date] -> Fact_ExtremeEvents[date] active,PASS,"Present, default 1:* Single Active"
+No inactive relationships,PASS,has_inactive=False
+No bidirectional cross-filters,PASS,has_bothDirections=False
+No residual LocalDateTable relationships,PASS,has_LocalDateTable=False
+Dim_Date marked as Date Table (dataCategory: Time),PASS,dataCategory: Time present
+Dim_Date[Date] marked as key (isKey),PASS,isKey present on Date
+All 16 measures exist in _Measures.tmdl,PASS,Count=16
+All 16 measures have format strings,PASS,Count=16
+All lineageTags unique,PASS,Unique=17/17
+Zero broken Table[Column] references,PASS,Verified 14 refs; broken=0
+Benchmark Bengaluru,PASS,"Temp=23.97°C (exp 23.97), Rain=2247.3 mm (exp 2247.3)"
+Benchmark Delhi,PASS,"Temp=24.98°C (exp 24.98), Rain=1737.9 mm (exp 1737.9)"
+Benchmark Kolkata,PASS,"Temp=26.69°C (exp 26.69), Rain=3849.9 mm (exp 3849.9)"
+Benchmark Mumbai,PASS,"Temp=27.32°C (exp 27.32), Rain=4333.8 mm (exp 4333.8)"
+YoY 2025 vs 2024 benchmarks valid,PASS,"Bengaluru: -1.23°C, -184.1 mm (-15.1%); Delhi: -0.39°C, -54.5 mm (-6.1%); Kolkata: -0.43°C, +98.9 mm (+5.3%); Mumbai: -0.30°C, +135.8 mm (+6.5%)"

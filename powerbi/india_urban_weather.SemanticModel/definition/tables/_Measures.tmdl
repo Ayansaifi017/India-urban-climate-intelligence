@@ -1,0 +1,138 @@
+table _Measures
+	lineageTag: dd569f33-d5f1-4715-bbd7-e258f4d5a97b
+
+	measure 'Avg Temperature (°C)' =
+			
+			AVERAGE(Fact_DailyWeather[temp_mean_c])
+		formatString: 0.00
+		lineageTag: c8a22647-cca2-4dd1-bfa8-e35b09f6c04b
+
+	measure 'Min Temperature (°C)' = MIN(Fact_DailyWeather[temp_min_c])
+		formatString: 0.0
+		lineageTag: 11a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b01
+
+	measure 'Max Temperature (°C)' = MAX(Fact_DailyWeather[temp_max_c])
+		formatString: 0.0
+		lineageTag: 11a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b02
+
+	measure 'Avg Humidity (%)' = AVERAGE(Fact_DailyWeather[humidity_mean_pct])
+		formatString: 0.00
+		lineageTag: 11a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b03
+
+	measure 'Total Precipitation (mm)' = SUM(Fact_DailyWeather[total_precipitation_mm])
+		formatString: #,##0.0
+		lineageTag: 11a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b04
+
+	measure 'Avg Daily Precipitation (mm)' = AVERAGE(Fact_DailyWeather[total_precipitation_mm])
+		formatString: 0.00
+		lineageTag: 11a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b05
+
+	measure 'Rainy Days' =
+			CALCULATE(
+				COUNTROWS(Fact_DailyWeather),
+				Fact_DailyWeather[total_precipitation_mm] > 0
+			)
+		formatString: #,##0
+		lineageTag: 11a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b06
+
+	measure 'Avg Wind Speed (km/h)' = AVERAGE(Fact_DailyWeather[wind_speed_mean_kmh])
+		formatString: 0.00
+		lineageTag: 11a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b07
+
+	measure 'Extreme Event Candidates' = COUNTROWS(Fact_ExtremeEvents)
+		formatString: #,##0
+		lineageTag: 11a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b08
+
+	measure 'City Rank - Avg Temperature' =
+			IF(
+				ISINSCOPE(Dim_City[city]),
+				RANKX(
+					ALLSELECTED(Dim_City[city]),
+					[Avg Temperature (°C)],
+					,
+					DESC,
+					DENSE
+				)
+			)
+		formatString: 0
+		lineageTag: 11a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b09
+
+	measure 'City Rank - Total Rainfall' =
+			IF(
+				ISINSCOPE(Dim_City[city]),
+				RANKX(
+					ALLSELECTED(Dim_City[city]),
+					[Total Precipitation (mm)],
+					,
+					DESC,
+					DENSE
+				)
+			)
+		formatString: 0
+		lineageTag: 11a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b10
+
+	measure 'Prev Year Avg Temp (°C)' =
+			CALCULATE(
+				[Avg Temperature (°C)],
+				SAMEPERIODLASTYEAR(Dim_Date[Date])
+			)
+		formatString: 0.00
+		lineageTag: 11a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b11
+
+	measure 'YoY Temp Change (°C)' =
+			VAR CurrTemp = [Avg Temperature (°C)]
+			VAR PrevTemp = [Prev Year Avg Temp (°C)]
+			RETURN
+				IF(
+					NOT ISBLANK(CurrTemp) && NOT ISBLANK(PrevTemp),
+					CurrTemp - PrevTemp
+				)
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 11a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b12
+
+	measure 'Prev Year Precipitation (mm)' =
+			CALCULATE(
+				[Total Precipitation (mm)],
+				SAMEPERIODLASTYEAR(Dim_Date[Date])
+			)
+		formatString: #,##0.0
+		lineageTag: 11a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b13
+
+	measure 'YoY Rain Change (mm)' =
+			VAR CurrRain = [Total Precipitation (mm)]
+			VAR PrevRain = [Prev Year Precipitation (mm)]
+			RETURN
+				IF(
+					NOT ISBLANK(CurrRain) && NOT ISBLANK(PrevRain),
+					CurrRain - PrevRain
+				)
+		formatString: +#,##0.0;-#,##0.0;0.0
+		lineageTag: 11a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b14
+
+	measure 'YoY Rain Change (%)' = DIVIDE([YoY Rain Change (mm)], [Prev Year Precipitation (mm)])
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 11a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b15
+
+	column Placeholder
+		dataType: string
+		lineageTag: 75c79470-d698-4618-8c3a-a47c062a76ae
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Placeholder = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Placeholder", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

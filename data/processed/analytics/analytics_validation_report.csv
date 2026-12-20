@@ -1,0 +1,20 @@
+﻿check,status,detail
+City coverage across all outputs,PASS,All 4 target cities present in every table
+Hourly enriched row count,PASS,"Observed 70,176 vs expected 70,176"
+Daily summary row count,PASS,"Observed 2,924 vs expected 2,924"
+Monthly summary row count,PASS,Observed 96 vs expected 96
+Seasonal summary row count,PASS,Observed 16 vs expected 16
+City comparison row count,PASS,Observed 4 vs expected 4
+Expected date range covered,PASS,Observed 2024-01-01 to 2025-12-31
+Source hourly row count preserved,PASS,"Enriched=70,176, Source=70,176"
+No duplicate aggregation keys,PASS,Zero duplicates in all 7 datasets
+No unexpected missing values,PASS,Zero unexpected nulls (pct_of_non_calm_hours is NaN only for Calm)
+Seasonal classification matches IMD mapping,PASS,Mismatched rows: 0
+Daily precipitation SUM reconciles with hourly source,PASS,Max city absolute difference: 0.00000000 mm
+Monthly precipitation SUM reconciles with hourly source,PASS,Max city absolute difference: 0.00000000 mm
+Seasonal precipitation SUM reconciles with hourly source,PASS,Max city absolute difference: 0.00000000 mm
+City comparison precipitation SUM reconciles with hourly source,PASS,Max city absolute difference: 0.00000000 mm
+Calm winds labeled 'Calm' (direction ignored),PASS,"Calm hours=2, mismatches=0"
+Non-calm wind directions valid compass sectors (360° -> N),PASS,"Invalid sectors=0, 360° not N=0"
+Wind non-calm distribution sums to 100% per city,PASS,Max city deviation from 100%: 0.00000000%
+Temperature anomaly equals T - city_month_baseline,PASS,"Max formula error=0.00e+00°C, max group-mean error=3.23e-15°C"

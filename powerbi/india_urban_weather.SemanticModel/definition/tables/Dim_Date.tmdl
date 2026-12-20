@@ -1,0 +1,162 @@
+table Dim_Date
+	lineageTag: 20cd4671-b01f-4e58-9074-eeb7a5c03d36
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 3951582d-d816-4bbf-bd7a-e8eaf58d9844
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d6c1cc6-ebb1-4eba-a45d-01ad593a60b3
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 83dbad9d-a35f-4e2e-ab1f-79019696d777
+		summarizeBy: sum
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: bdffb6a0-be0f-4d51-af92-a338e4d4aee7
+		summarizeBy: none
+		sourceColumn: Month Name
+		sortByColumn: 'Month Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 6efe7b65-3517-44a1-b035-e64b1d987590
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: c9f4449c-480e-4c09-b1e9-b6289b9acf98
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: c39fd65d-27fe-4c7b-b025-e15215323b98
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekend Flag'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b9b95ad8-8f79-4bc0-b0b9-9fdde3755030
+		summarizeBy: none
+		sourceColumn: Weekend Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season
+		dataType: string
+		lineageTag: 42ffa444-2010-43bd-9a1b-6987bb4e2ea9
+		summarizeBy: none
+		sourceColumn: Season
+		sortByColumn: 'Season Order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Season Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7a3b3ca4-9106-4285-8ef0-689d8c6ee489
+		summarizeBy: sum
+		sourceColumn: Season Order
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				// ============================================================================
+				// Query: Dim_Date
+				// Source: Generated in Power Query (2024-01-01 through 2025-12-31, 731 days)
+				// Purpose: Official Date dimension marked as Date Table in Power BI Desktop
+				// Primary Key: Date
+				// ============================================================================
+				let
+				    StartDate = #date(2024, 1, 1),
+				    EndDate = #date(2025, 12, 31),
+				    DayCount = Duration.Days(EndDate - StartDate) + 1,
+				    DateList = List.Dates(StartDate, DayCount, #duration(1, 0, 0, 0)),
+				    BaseTable = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}, null, ExtraValues.Error),
+				    TypedDate = Table.TransformColumnTypes(BaseTable, {{"Date", type date}}),
+				    AddYear = Table.AddColumn(TypedDate, "Year", each Date.Year([Date]), Int64.Type),
+				    AddMonthNumber = Table.AddColumn(AddYear, "Month Number", each Date.Month([Date]), Int64.Type),
+				    AddMonthName = Table.AddColumn(AddMonthNumber, "Month Name", each Date.MonthName([Date], "en-US"), type text),
+				    AddQuarter = Table.AddColumn(AddMonthName, "Quarter", each Date.QuarterOfYear([Date]), Int64.Type),
+				    AddDay = Table.AddColumn(AddQuarter, "Day", each Date.Day([Date]), Int64.Type),
+				    AddDayName = Table.AddColumn(AddDay, "Day Name", each Date.DayOfWeekName([Date], "en-US"), type text),
+				    AddWeekendFlag = Table.AddColumn(
+				        AddDayName,
+				        "Weekend Flag",
+				        each Date.DayOfWeek([Date], Day.Monday) >= 5,
+				        type logical
+				    ),
+				    AddSeason = Table.AddColumn(
+				        AddWeekendFlag,
+				        "Season",
+				        each
+				            let m = [Month Number]
+				            in
+				                if List.Contains({12, 1, 2}, m) then "Winter"
+				                else if List.Contains({3, 4, 5}, m) then "Pre-monsoon"
+				                else if List.Contains({6, 7, 8, 9}, m) then "Monsoon"
+				                else "Post-monsoon",
+				        type text
+				    ),
+				    AddSeasonOrder = Table.AddColumn(
+				        AddSeason,
+				        "Season Order",
+				        each
+				            let s = [Season]
+				            in
+				                if s = "Winter" then 1
+				                else if s = "Pre-monsoon" then 2
+				                else if s = "Monsoon" then 3
+				                else 4,
+				        Int64.Type
+				    )
+				in
+				    AddSeasonOrder
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

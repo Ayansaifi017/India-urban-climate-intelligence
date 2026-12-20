@@ -1,0 +1,5 @@
+﻿city,prevailing_wind_direction,calm_hours_found,calm_pct_of_all_hours
+Bengaluru,W,0,
+Delhi,NW,1,0.01
+Kolkata,S,0,
+Mumbai,SW,1,0.01

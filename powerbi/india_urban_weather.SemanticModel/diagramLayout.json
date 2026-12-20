@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 214.39999389648438,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.20446647709025,
+            "y": 333.22293166032176
+          },
+          "nodeIndex": "Dim_City",
+          "nodeLineageTag": "bbede97d-264b-4f4e-9d54-726b6750af88",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 882.74031918628589,
+            "y": 174.25779423461051
+          },
+          "nodeIndex": "Dim_Date",
+          "nodeLineageTag": "20cd4671-b01f-4e58-9074-eeb7a5c03d36",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 618.74031918628577,
+            "y": 348.51558846922103
+          },
+          "nodeIndex": "Fact_DailyWeather",
+          "nodeLineageTag": "550099a5-b8e2-41e3-b55d-7b6e356384a0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 566.99327040697892,
+            "y": -50
+          },
+          "nodeIndex": "Fact_ExtremeEvents",
+          "nodeLineageTag": "e105bd96-11e6-493c-9be6-396958ef0466",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 226.92268701420141
+          },
+          "nodeIndex": "Fact_WindDistribution",
+          "nodeLineageTag": "82702705-5339-4549-9306-387bb260ded2",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1116.7403191862859,
+            "y": 297.25779423461051
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "dd569f33-d5f1-4715-bbd7-e258f4d5a97b",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

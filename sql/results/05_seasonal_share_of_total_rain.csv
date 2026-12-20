@@ -1,0 +1,17 @@
+﻿city,season,season_precip_mm,city_total_precip_mm,pct_of_city_rain
+Bengaluru,Winter,104.7,2247.3,4.66
+Bengaluru,Pre-monsoon,478.6,2247.3,21.3
+Bengaluru,Monsoon,1187.5,2247.3,52.84
+Bengaluru,Post-monsoon,476.5,2247.3,21.2
+Delhi,Winter,94.0,1737.9,5.41
+Delhi,Pre-monsoon,90.8,1737.9,5.22
+Delhi,Monsoon,1499.7,1737.9,86.29
+Delhi,Post-monsoon,53.4,1737.9,3.07
+Kolkata,Winter,59.8,3849.9,1.55
+Kolkata,Pre-monsoon,674.9,3849.9,17.53
+Kolkata,Monsoon,2785.7,3849.9,72.36
+Kolkata,Post-monsoon,329.5,3849.9,8.56
+Mumbai,Winter,0.7,4333.8,0.02
+Mumbai,Pre-monsoon,208.7,4333.8,4.82
+Mumbai,Monsoon,3887.0,4333.8,89.69
+Mumbai,Post-monsoon,237.4,4333.8,5.48

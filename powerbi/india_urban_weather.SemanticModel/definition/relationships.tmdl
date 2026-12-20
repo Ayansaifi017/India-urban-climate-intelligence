@@ -1,0 +1,20 @@
+relationship AutoDetected_28f63af4-7acf-453c-abce-80d2bbb3242a
+	fromColumn: Fact_DailyWeather.city
+	toColumn: Dim_City.city
+
+relationship AutoDetected_c08d2c4b-dce8-40e6-bbb2-0d299034f918
+	fromColumn: Fact_ExtremeEvents.city
+	toColumn: Dim_City.city
+
+relationship AutoDetected_badda9f4-0414-4c63-a4bf-1f612b2e20bb
+	fromColumn: Fact_WindDistribution.city
+	toColumn: Dim_City.city
+
+relationship ff442a90-9cb2-6817-a6d3-8e670fd0af70
+	fromColumn: Fact_DailyWeather.date
+	toColumn: Dim_Date.Date
+
+relationship 7572d0c7-0fa9-a3a9-e764-be3dce01b531
+	fromColumn: Fact_ExtremeEvents.date
+	toColumn: Dim_Date.Date
+
