@@ -77,7 +77,7 @@ Start at `01` and work upward. Each script builds on the previous one.
 
 ## 4. How to Run Locally
 
-From the project root (`C:\projects\india-urban-intelligence`):
+From the project root:
 
 ```powershell
 # 1. Rebuild and QA-validate the SQLite database

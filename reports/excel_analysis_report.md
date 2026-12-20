@@ -36,5 +36,5 @@
 
 ## Regenerate Locally
 ```powershell
-C:\Python314\python.exe python\build_excel_workbook.py
+.\.venv\Scripts\python.exe python\build_excel_workbook.py
 ```

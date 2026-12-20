@@ -74,9 +74,27 @@ india-urban-intelligence/
 ---
 
 ## Reproducing the Project
-1. **Python environment:** Activate `.venv` or install dependencies from Python scripts in `python/`.
-2. **SQLite & benchmarks:** Run `python sql/setup_database.py` and `python sql/run_queries.py` to regenerate `sql/results/*.csv`.
-3. **Power BI:** Open `powerbi/india_urban_weather.pbip` in Power BI Desktop (supports Developer Mode / PBIP).
+
+1. **Python environment:** Create/activate a virtual environment and install the minimal dependencies:
+   ```powershell
+   pip install -r requirements.txt
+   ```
+2. **Validate & build analytical datasets** *(raw ERA5 data is already included — no re-download needed)*:
+   ```powershell
+   .\.venv\Scripts\python.exe python\validate_data.py
+   .\.venv\Scripts\python.exe python\build_analytics.py
+   .\.venv\Scripts\python.exe -m unittest python\test_validate_data.py python\test_build_analytics.py -v
+   ```
+3. **SQLite database & SQL benchmarks** *(regenerates `data/india_urban_intelligence.db`)*:
+   ```powershell
+   .\.venv\Scripts\python.exe sql\setup_database.py
+   .\.venv\Scripts\python.exe sql\run_queries.py
+   ```
+4. **Excel 2021 workbook:**
+   ```powershell
+   .\.venv\Scripts\python.exe python\build_excel_workbook.py
+   ```
+5. **Power BI (PBIP):** Open `powerbi/india_urban_weather.pbip` in Power BI Desktop (Developer Mode / PBIP). *Note: If cloned to a different directory, update the local CSV paths inside Power Query (`powerbi/queries/*.pq` or Transform Data → Data source settings) before refreshing.*
 
 ---
 

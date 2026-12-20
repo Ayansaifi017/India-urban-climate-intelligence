@@ -1,0 +1,6 @@
+# Core third-party Python dependencies for India Urban Climate Intelligence
+# Python standard library modules used: sqlite3, json, pathlib, re, unittest, datetime, sys, time, tempfile
+requests>=2.31
+pandas>=2.0
+numpy>=1.24
+openpyxl>=3.1
